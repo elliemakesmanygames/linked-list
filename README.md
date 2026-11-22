@@ -1,4 +1,3 @@
 # linked-list
 
-linked list implementation in c
-educational purposes
+linked list implementation in c, educational purposes
