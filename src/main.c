@@ -96,7 +96,3 @@ uint32_t some(linked_list *list, bool(*predicate)(uint32_t, void*))
 
   return SENTINEL_OFFSET;
 }
-
-int main(void)
-{
-}
