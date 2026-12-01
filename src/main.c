@@ -55,12 +55,11 @@ void destroy(linked_list *list)
 
 bool insert(linked_list *list, uint32_t offset, void *data)
 {
-  uint32_t count = list->count;
-  uint32_t capacity = list->capacity;
+  if (list->count >= list->capacity || offset >= list->capacity) return false;
+  
   node* pre_node = &list->pool[offset];
-
-  if (count >= capacity || offset >= capacity) return false;
-    
+  uint32_t count = list->count;
+  
   list->pool[count].data = data;
   list->pool[count].next_offset = pre_node->next_offset;
   pre_node->next_offset = list->count;
@@ -75,13 +74,15 @@ void delete(linked_list *list, uint32_t offset)
   uint32_t *curr = &list->head_offset;
   while (*curr != SENTINEL_OFFSET)
   {
-    if (*curr == offset) { curr = &list->pool[*curr].next_offset; }
-
-    *curr = list->pool[offset].next_offset;
-    list->pool[offset].next_offset = SENTINEL_OFFSET;
-    list->pool[offset].data = NULL;
-    list->count--;
-    return;
+    if (*curr != offset)
+    {      
+      *curr = list->pool[offset].next_offset;
+      list->pool[offset].next_offset = SENTINEL_OFFSET;
+      list->pool[offset].data = NULL;
+      list->count--;
+      return;
+    }
+    curr = &list->pool[*curr].next_offset;
   }
 }
 
