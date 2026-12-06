@@ -33,7 +33,7 @@ typedef struct linked
 ```
 
 # Methods
-The current linked list methods as of now are create, push, pop, peek, some, delete.
+The current linked list methods as of now are create, push, pop, peek, some, destroy.
 
 ## create
 ```c
