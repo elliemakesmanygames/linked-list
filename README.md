@@ -12,7 +12,25 @@ Each region of data is attributed an index, which is its offset, which replaces 
 There are three types of nodes : active, free and inactive. An **active** node is any node that has an offset within the arena and contains non-NULL data. If there are no available active nodes, the program attempts to find a **free** node. A **free** node is any node that was recycled, meaning it used to be an active node but got popped. It has a data value of NULL. It is in a special list called a free list. Finally, if there are no available active nodes and no available free nodes, the program attempts to find an **inactive** node. An **inactive** node is a node that is beyond a certain index, referred to as bump_index, that consist of completely unused nodes in the arena.
 
 # Structures
+```c
+typedef struct node
+{
+  void *data; // void pointer to data.
+  size_t next_offset; // the offset of the next pointer.
+} node;
+```
 
+```c
+typedef struct linked
+{
+  node *pool; // pool of nodes.
+  size_t head_offset; // offset of the active head node.
+  size_t free_offset; // offset of the free node.
+  size_t bump_offset; // offset of the inactive head node.
+  size_t capacity; // capacity of the linked list, dynamically sized.
+  size_t count; // count of active nodes.
+} linked_list;
+```
 
 # Methods
 The current linked list methods as of now are create, push, pop, peek, some, delete.
