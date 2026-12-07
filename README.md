@@ -89,5 +89,5 @@ Rejects if list pointer is NULL.
 # License
 <p align="center">
   This project was made for educational purposes. </br>
-  linked-list is released under the <a href="LICENSE.md">Apache-2.0 License</a>.
+  linked-list is released under the [Apache-2.0 License](LICENSE).
 </p>
