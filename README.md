@@ -87,7 +87,7 @@ Destroys the linked list and frees the node pool and the linked list struct.
 Rejects if list pointer is NULL.
 
 # License
-<p align="center">
+<div align="center">
   This project was made for educational purposes. </br>
-  linked-list is released under the [Apache-2.0 License](LICENSE).
-</p>
+  linked-list is released under the [Apache 2.0 Licnese](LICENSE.md).
+</div>
