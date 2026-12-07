@@ -88,6 +88,8 @@ Rejects if list pointer is NULL.
 
 # License
 <div align="center">
+  
   This project was made for educational purposes. </br>
-  linked-list is released under the [Apache 2.0 Licnese](LICENSE.md).
+  linked-list is released under the [Apache 2.0 License](LICENSE.md).
+  
 </div>
